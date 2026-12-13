@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好市多優惠護照</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f4f5f7;color:#222}
+  header{background:#005daa;color:#fff;padding:18px 16px 14px}
+  header h1{margin:0;font-size:24px} header p{margin:6px 0 0;font-size:13px;opacity:.92}
+  .wrap{max-width:980px;margin:0 auto;padding:14px 12px 40px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+  button{border:1px solid #c9d2dc;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+  button.active{background:#e31837;border-color:#e31837;color:#fff;font-weight:700}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  input[type=search]{flex:1;min-width:180px;padding:11px 14px;border:1px solid #c9d2dc;border-radius:12px;font-size:16px}
+  select{padding:10px;border:1px solid #c9d2dc;border-radius:12px;font-size:14px;background:#fff}
+  .label{font-size:13px;color:#555;font-weight:700}
+  .period{background:#fff;border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .period h2{margin:0 0 6px;font-size:18px}.period p{margin:4px 0;font-size:13px;color:#555;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+  .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .card h3{margin:0 0 8px;font-size:16px;line-height:1.4}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .tag{font-size:12px;background:#eef3f8;color:#005daa;border-radius:999px;padding:3px 9px;font-weight:700}
+  .tag.red{background:#fde8ec;color:#c8102e}.tag.gray{background:#eee;color:#666}
+  .price{font-size:15px;line-height:1.7}.sale{font-size:22px;font-weight:800;color:#c8102e}
+  .orig{color:#888;text-decoration:line-through}.disc{color:#c8102e;font-weight:700}
+  .meta{font-size:13px;color:#555;line-height:1.7;margin-top:6px}
+  .hist{font-size:13px;background:#fff8e6;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.6}
+  .empty{text-align:center;color:#888;padding:40px 0}
+  footer{font-size:12px;color:#888;line-height:1.7;margin-top:24px}
+  a{color:#005daa}
+</style>
+</head>
+<body>
+<header>
+  <h1>好市多優惠護照</h1>
+  <p id="updated">載入中…</p>
+</header>
+<div class="wrap">
+  <div class="tabs" id="campaignTabs"></div>
+  <div class="row">
+    <input type="search" id="q" placeholder="搜尋品名或商品編號，例如：衛生紙、87901">
+    <select id="sort">
+      <option value="discount">折扣金額：高到低</option>
+      <option value="percent">折扣比例：高到低</option>
+      <option value="saleAsc">優惠價：低到高</option>
+      <option value="saleDesc">優惠價：高到低</option>
+      <option value="expiry">到期日：早到晚</option>
+    </select>
+  </div>
+  <div class="row"><span class="label">通路</span><span id="channelBtns"></span></div>
+  <div class="row"><span class="label">分類</span><span id="catBtns"></span></div>
+  <div id="periodInfo"></div>
+  <div class="row"><strong id="count"></strong></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>沒有符合條件的優惠，換個關鍵字或分類試試。</div>
+  <footer>
+    資料由公開整理與官方 DM 交叉核對，可能未含隱藏或分店限定優惠；價格、限購、庫存與期限實際以賣場及官網公告為準。黑鑽卡專屬優惠限黑鑽卡會員。
+  </footer>
+</div>
+<script>
+const CAMPAIGNS=[["passport","會員護照"],["executive","黑鑽卡專屬"],["black_friday","黑色星期五"]];
+const CHANNELS=[["all","全部通路"],["online","線上"],["store","實體店"],["onlineOnly","線上專屬"]];
+const CH_LABEL={both:"線上＋實體店",online:"線上專屬",store:"實體店"};
+let DATA=null, campaign="passport", channel="all", category="全部";
+const $=id=>document.getElementById(id);
+const money=v=>v==null?"未標示":"$"+Number(v).toLocaleString("zh-TW");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function daysLeft(dateStr){const t=new Date();t.setHours(0,0,0,0);const d=new Date(dateStr+"T00:00:00");return Math.round((d-t)/86400000);}
+function periodOf(o){return DATA.periods.find(p=>p.id===o.periodId)||{};}
+function latestPeriod(c){const ps=DATA.periods.filter(p=>p.campaign===c);return ps.sort((a,b)=>b.endDate.localeCompare(a.endDate))[0];}
+function historyOf(o){
+  return DATA.offers.filter(x=>x.productKey===o.productKey&&x.id!==o.id)
+    .sort((a,b)=>(periodOf(b).startDate||"").localeCompare(periodOf(a).startDate||""));
+}
+function histHtml(o){
+  const hist=historyOf(o);
+  if(!hist.length) return `<div class="hist">同商品比較：首次收錄，無歷史資料</div>`;
+  const prev=hist[0];
+  let cmp="上次優惠價未標示";
+  if(o.salePrice!=null&&prev.salePrice!=null){
+    const diff=o.salePrice-prev.salePrice;
+    cmp=diff<0?`比上次便宜 ${money(-diff)}`:diff>0?`比上次貴 ${money(diff)}`:"與上次相同";
+  }
+  const prices=[o,...hist].map(x=>x.salePrice).filter(v=>v!=null);
+  const lowest=prices.length?Math.min(...prices):null;
+  const isLowest=o.salePrice!=null&&o.salePrice===lowest;
+  const rows=hist.map(h=>`${esc(periodOf(h).title||"")}：${money(h.salePrice)}（折 ${money(h.discount)}）`).join("<br>");
+  return `<div class="hist">同商品比較：上次 ${money(prev.salePrice)}，${cmp}${isLowest?"，<strong>已知最低價</strong>":""}<br>歷次紀錄：<br>${rows}</div>`;
+}
+function channelMatch(o){
+  if(channel==="all")return true;
+  if(channel==="online")return o.channel==="both"||o.channel==="online";
+  if(channel==="store")return o.channel==="both"||o.channel==="store";
+  if(channel==="onlineOnly")return o.channel==="online";
+  return true;
+}
+function renderBtns(){
+  $("campaignTabs").innerHTML=CAMPAIGNS.map(([k,label])=>{
+    const p=latestPeriod(k);const ended=p&&daysLeft(p.endDate)<0;
+    return `<button data-campaign="${k}" class="${campaign===k?"active":""}">${label}${ended?"（已結束）":""}</button>`;
+  }).join("");
+  document.querySelectorAll("[data-campaign]").forEach(b=>b.onclick=()=>{campaign=b.dataset.campaign;category="全部";render();});
+  const p=latestPeriod(campaign);
+  const inPeriod=DATA.offers.filter(o=>p&&o.periodId===p.id);
+  $("channelBtns").innerHTML=CHANNELS.map(([k,label])=>{
+    const n=k==="all"?inPeriod.length:inPeriod.filter(o=>{const old=channel;channel=k;const r=channelMatch(o);channel=old;return r;}).length;
+    return `<button data-channel="${k}" class="${channel===k?"active":""}">${label} ${n}</button>`;
+  }).join(" ");
+  document.querySelectorAll("[data-channel]").forEach(b=>b.onclick=()=>{channel=b.dataset.channel;render();});
+  const cats=["全部",...new Set(inPeriod.map(o=>o.category))];
+  $("catBtns").innerHTML=cats.map(c=>`<button data-cat="${esc(c)}" class="${category===c?"active":""}">${esc(c)}</button>`).join(" ");
+  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render();});
+}
+function render(){
+  renderBtns();
+  const p=latestPeriod(campaign);
+  if(p){
+    const d=daysLeft(p.endDate);
+    $("periodInfo").innerHTML=`<div class="period"><h2>${esc(p.title)}${d<0?"（已結束）":`（剩 ${d} 天）`}</h2><p>${esc(p.note||"")}</p>
+    <p>來源：${(p.sourceUrls||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">連結</a>`).join("、")}</p></div>`;
+  }
+  const q=$("q").value.trim().toLowerCase();
+  let list=DATA.offers.filter(o=>p&&o.periodId===p.id&&channelMatch(o)
+    &&(category==="全部"||o.category===category)
+    &&(!q||o.name.toLowerCase().includes(q)||String(o.itemNo||"").includes(q)));
+  const sort=$("sort").value;
+  const pct=o=>o.originalPrice&&o.discount?o.discount/o.originalPrice:0;
+  list.sort((a,b)=>{
+    if(sort==="discount")return (b.discount||0)-(a.discount||0);
+    if(sort==="percent")return pct(b)-pct(a);
+    if(sort==="saleAsc")return (a.salePrice??1e12)-(b.salePrice??1e12);
+    if(sort==="saleDesc")return (b.salePrice??-1)-(a.salePrice??-1);
+    if(sort==="expiry")return a.expiresOn.localeCompare(b.expiresOn);
+    return 0;
+  });
+  $("count").textContent=`共 ${list.length} 項`;
+  $("empty").hidden=list.length>0;
+  $("grid").innerHTML=list.map(o=>{
+    const d=daysLeft(o.expiresOn);
+    const expiry=d<0?`已結束（${o.expiresOn}）`:d===0?`今天到期（${o.expiresOn}）`:`至 ${o.expiresOn}，剩 ${d} 天`;
+    return `<article class="card">
+      <h3>${esc(o.name)}</h3>
+      <div class="tags"><span class="tag">${esc(o.category)}</span><span class="tag">${esc(CH_LABEL[o.channel]||o.channel)}</span>
+      <span class="tag ${d<0?"gray":"red"}">${esc(o.offerType||"")}</span>${o.itemNo?`<span class="tag gray">編號 ${esc(o.itemNo)}</span>`:""}</div>
+      <div class="price"><span class="sale">${money(o.salePrice)}</span>
+      ${o.originalPrice!=null?`<span class="orig">${money(o.originalPrice)}</span>`:""}
+      <span class="disc">折 ${money(o.discount)}${o.originalPrice?`（${Math.round(o.discount/o.originalPrice*100)}%）`:""}</span></div>
+      <div class="meta">限購：${esc(o.limitNote||"未標示")}<br>期限：${expiry}${o.note?`<br>備註：${esc(o.note)}`:""}</div>
+      ${histHtml(o)}
+    </article>`;
+  }).join("");
+}
+$("q").addEventListener("input",render);
+$("sort").addEventListener("change",render);
+fetch("data.json?v="+Date.now())
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(data=>{DATA=data;$("updated").textContent="資料更新："+(data.updatedAt||"")+"｜每週自動檢查新期別";render();})
+  .catch(e=>{$("updated").textContent="資料載入失敗，請重新整理。";$("empty").hidden=false;});
+</script>
+</body>
+</html>
