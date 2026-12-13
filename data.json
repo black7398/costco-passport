@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-13",
-  "description": "Costco好市多優惠資料。每週自動檢查三種活動（會員護照 passport／黑鑽卡專屬 executive／黑色星期五 black_friday），新期別 append 到 periods、商品 append 到 offers，舊期別保留供同商品比價。channel: both=線上+實體店, online=線上專屬, store=實體店。productKey 相同視為同商品（優先用商品編號 no:，否則正規化品名）。價格為新台幣，null 表示來源未公布。",
+  "description": "Costco好市多優惠資料。每週自動檢查三種活動（會員護照 passport／黑鑽卡專屬 executive／黑色星期五 black_friday），新期別 append 到 periods、商品 append 到 offers，舊期別保留供同商品比價。channel: both=線上+實體店, online=線上專屬, store=實體店。productKey 相同視為同商品（優先用商品編號 no:，否則正規化品名）。價格為新台幣，null 表示來源未公布。 每筆 offer 含 source（來源）與 confidence（官方確認／多來源交叉／單一來源／賣場確認／來源未標示）；更新時至少交叉核對三類來源，價格衝突先標記勿直接覆寫。",
   "periods": [
     {
       "id": 1,
@@ -9,7 +9,7 @@
       "title": "會員護照 2026/11/30–12/20",
       "startDate": "2026-11-30",
       "endDate": "2026-12-20",
-      "note": "三週優惠至12/20；平日限定11/30–12/18（週一至五，週末不適用）；線上專屬到期依官網，暫列12/20。每張正式有效會員卡各優惠商品以購買一件為限，線上購物數量另依其規定；數量有限售完為止，實際以賣場公告為準。公開整理與官方DM交叉核對共50項，可能未含所有隱藏/分店限定優惠。上一期（2026/10/26–11/22）品項與本期幾乎不重疊，本期商品為首次收錄。",
+      "note": "三週優惠至12/20；平日限定11/30–12/18（週一至五，週末不適用）；線上專屬到期依官網，暫列12/20。每張正式有效會員卡各優惠商品以購買一件為限，線上購物數量另依其規定；數量有限售完為止，實際以賣場公告為準。公開整理與官方DM交叉核對共52項，可能未含所有隱藏/分店限定優惠。上一期（2026/10/26–11/22）品項與本期幾乎不重疊，本期商品為首次收錄。",
       "sourceUrls": [
         "https://www.costco.com.tw/mediapermalink/fy27p3-mvm2-pdf",
         "https://www.daybuy.tw/costco/274674/",
@@ -55,7 +55,9 @@
       "offerType": "平日限定",
       "originalPrice": 449,
       "salePrice": 359,
-      "productKey": "name:glico格力高綜合乳酸菌夾心餅乾"
+      "productKey": "name:glico格力高綜合乳酸菌夾心餅乾",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 2,
@@ -71,7 +73,9 @@
       "offerType": "平日限定",
       "originalPrice": 399,
       "salePrice": 319,
-      "productKey": "no:132416"
+      "productKey": "no:132416",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 3,
@@ -87,7 +91,9 @@
       "offerType": "平日限定",
       "originalPrice": 299,
       "salePrice": 239,
-      "productKey": "no:136603"
+      "productKey": "no:136603",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 4,
@@ -103,7 +109,9 @@
       "offerType": "平日限定",
       "originalPrice": 529,
       "salePrice": 415,
-      "productKey": "name:雀巢金牌微研磨咖啡100入"
+      "productKey": "name:雀巢金牌微研磨咖啡100入",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 5,
@@ -119,7 +127,9 @@
       "offerType": "平日限定",
       "originalPrice": 329,
       "salePrice": 259,
-      "productKey": "name:西莎成犬低脂雞肉蒸鮮包16入"
+      "productKey": "name:西莎成犬低脂雞肉蒸鮮包16入",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 6,
@@ -135,7 +145,9 @@
       "offerType": "平日限定",
       "originalPrice": 569,
       "salePrice": 455,
-      "productKey": "name:evodia艾弗迪紅酒750ml"
+      "productKey": "name:evodia艾弗迪紅酒750ml",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 7,
@@ -151,7 +163,9 @@
       "offerType": "平日限定",
       "originalPrice": 1069,
       "salePrice": 845,
-      "productKey": "name:米森無加糖分離乳清蛋白紅茶拿鐵1kg"
+      "productKey": "name:米森無加糖分離乳清蛋白紅茶拿鐵1kg",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 8,
@@ -167,7 +181,9 @@
       "offerType": "平日限定",
       "originalPrice": 699,
       "salePrice": 559,
-      "productKey": "name:simplykleen不鏽鋼曬衣架2件組"
+      "productKey": "name:simplykleen不鏽鋼曬衣架2件組",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 9,
@@ -183,7 +199,9 @@
       "offerType": "平日限定",
       "originalPrice": 33999,
       "salePrice": 27199,
-      "productKey": "name:05克拉圓形鑽石戒指"
+      "productKey": "name:05克拉圓形鑽石戒指",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 10,
@@ -199,7 +217,9 @@
       "offerType": "平日限定",
       "originalPrice": 3299,
       "salePrice": 2599,
-      "productKey": "name:trueinnovations全網布辦公椅"
+      "productKey": "name:trueinnovations全網布辦公椅",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 11,
@@ -215,7 +235,9 @@
       "offerType": "三週優惠",
       "originalPrice": 4999,
       "salePrice": 3979,
-      "productKey": "no:159899"
+      "productKey": "no:159899",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 12,
@@ -231,7 +253,9 @@
       "offerType": "三週優惠",
       "originalPrice": 1179,
       "salePrice": 929,
-      "productKey": "no:159714"
+      "productKey": "no:159714",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 13,
@@ -247,7 +271,9 @@
       "offerType": "三週優惠",
       "originalPrice": 755,
       "salePrice": 579,
-      "productKey": "no:406082"
+      "productKey": "no:406082",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 14,
@@ -263,7 +289,9 @@
       "offerType": "三週優惠",
       "originalPrice": 1439,
       "salePrice": 1129,
-      "productKey": "no:135548"
+      "productKey": "no:135548",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 15,
@@ -279,7 +307,9 @@
       "offerType": "三週優惠",
       "originalPrice": 2249,
       "salePrice": 1779,
-      "productKey": "no:135871"
+      "productKey": "no:135871",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 16,
@@ -295,7 +325,9 @@
       "offerType": "三週優惠",
       "originalPrice": 3999,
       "salePrice": 3149,
-      "productKey": "no:162416"
+      "productKey": "no:162416",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 17,
@@ -311,7 +343,9 @@
       "offerType": "三週優惠",
       "originalPrice": 2599,
       "salePrice": 1999,
-      "productKey": "no:1770258"
+      "productKey": "no:1770258",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 18,
@@ -327,7 +361,9 @@
       "offerType": "三週優惠",
       "originalPrice": 369,
       "salePrice": 289,
-      "productKey": "no:1570816"
+      "productKey": "no:1570816",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 19,
@@ -343,7 +379,9 @@
       "offerType": "三週優惠",
       "originalPrice": 10999,
       "salePrice": 8699,
-      "productKey": "no:162794"
+      "productKey": "no:162794",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 20,
@@ -359,7 +397,9 @@
       "offerType": "三週優惠",
       "originalPrice": 3099,
       "salePrice": 2469,
-      "productKey": "no:96381"
+      "productKey": "no:96381",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 21,
@@ -375,7 +415,9 @@
       "offerType": "三週優惠",
       "originalPrice": 3599,
       "salePrice": 2859,
-      "productKey": "no:162751"
+      "productKey": "no:162751",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 22,
@@ -391,7 +433,9 @@
       "offerType": "三週優惠",
       "originalPrice": 2289,
       "salePrice": 1789,
-      "productKey": "no:145327"
+      "productKey": "no:145327",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 23,
@@ -407,7 +451,9 @@
       "offerType": "三週優惠",
       "originalPrice": 399,
       "salePrice": 319,
-      "productKey": "no:238003"
+      "productKey": "no:238003",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 24,
@@ -423,7 +469,9 @@
       "offerType": "三週優惠",
       "originalPrice": 749,
       "salePrice": 579,
-      "productKey": "no:1580004"
+      "productKey": "no:1580004",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 25,
@@ -439,7 +487,9 @@
       "offerType": "三週優惠",
       "originalPrice": 649,
       "salePrice": 499,
-      "productKey": "no:153200"
+      "productKey": "no:153200",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 26,
@@ -455,7 +505,9 @@
       "offerType": "三週優惠",
       "originalPrice": 549,
       "salePrice": 439,
-      "productKey": "no:229227"
+      "productKey": "no:229227",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 27,
@@ -471,7 +523,9 @@
       "offerType": "三週優惠",
       "originalPrice": 299,
       "salePrice": 239,
-      "productKey": "no:78623"
+      "productKey": "no:78623",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 28,
@@ -487,7 +541,9 @@
       "offerType": "三週優惠",
       "originalPrice": 749,
       "salePrice": 599,
-      "productKey": "no:101940"
+      "productKey": "no:101940",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 29,
@@ -503,7 +559,9 @@
       "offerType": "三週優惠",
       "originalPrice": 299,
       "salePrice": 239,
-      "productKey": "no:163941"
+      "productKey": "no:163941",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 30,
@@ -519,7 +577,9 @@
       "offerType": "三週優惠",
       "originalPrice": 499,
       "salePrice": 399,
-      "productKey": "no:130383"
+      "productKey": "no:130383",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 31,
@@ -535,7 +595,9 @@
       "offerType": "三週優惠",
       "originalPrice": 659,
       "salePrice": 519,
-      "productKey": "no:179574"
+      "productKey": "no:179574",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 32,
@@ -551,7 +613,9 @@
       "offerType": "三週優惠",
       "originalPrice": 559,
       "salePrice": 445,
-      "productKey": "no:64996"
+      "productKey": "no:64996",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 33,
@@ -567,7 +631,9 @@
       "offerType": "三週優惠",
       "originalPrice": 359,
       "salePrice": 285,
-      "productKey": "no:157719"
+      "productKey": "no:157719",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 34,
@@ -583,7 +649,9 @@
       "offerType": "三週優惠",
       "originalPrice": 669,
       "salePrice": 535,
-      "productKey": "no:91855"
+      "productKey": "no:91855",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 35,
@@ -599,7 +667,9 @@
       "offerType": "三週優惠",
       "originalPrice": 1049,
       "salePrice": 839,
-      "productKey": "no:994805"
+      "productKey": "no:994805",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 36,
@@ -615,7 +685,9 @@
       "offerType": "三週優惠",
       "originalPrice": 999,
       "salePrice": 799,
-      "productKey": "no:976575"
+      "productKey": "no:976575",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 37,
@@ -631,7 +703,9 @@
       "offerType": "三週優惠",
       "originalPrice": 999,
       "salePrice": 799,
-      "productKey": "no:976577"
+      "productKey": "no:976577",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 38,
@@ -647,7 +721,9 @@
       "offerType": "三週優惠",
       "originalPrice": 1869,
       "salePrice": 1494,
-      "productKey": "no:242036"
+      "productKey": "no:242036",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 39,
@@ -663,7 +739,9 @@
       "offerType": "三週優惠",
       "originalPrice": 349,
       "salePrice": 279,
-      "productKey": "no:87901"
+      "productKey": "no:87901",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 40,
@@ -679,7 +757,9 @@
       "offerType": "三週優惠",
       "originalPrice": 339,
       "salePrice": 269,
-      "productKey": "no:132205"
+      "productKey": "no:132205",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 41,
@@ -695,7 +775,9 @@
       "offerType": "三週優惠",
       "originalPrice": 539,
       "salePrice": 419,
-      "productKey": "no:218569"
+      "productKey": "no:218569",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 42,
@@ -711,7 +793,9 @@
       "offerType": "三週優惠",
       "originalPrice": 245,
       "salePrice": 195,
-      "productKey": "no:118583"
+      "productKey": "no:118583",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 43,
@@ -727,7 +811,9 @@
       "offerType": "三週優惠",
       "originalPrice": 269,
       "salePrice": 215,
-      "productKey": "no:162502"
+      "productKey": "no:162502",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 44,
@@ -743,7 +829,9 @@
       "offerType": "三週優惠",
       "originalPrice": 249,
       "salePrice": 198,
-      "productKey": "no:165666"
+      "productKey": "no:165666",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 45,
@@ -759,7 +847,9 @@
       "offerType": "三週優惠",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:coopervision酷柏寶晴日拋隱形眼鏡"
+      "productKey": "name:coopervision酷柏寶晴日拋隱形眼鏡",
+      "source": "官方會員皮夾 DM＋Daybuy／公開整理交叉核對",
+      "confidence": "多來源交叉"
     },
     {
       "id": 46,
@@ -775,7 +865,9 @@
       "offerType": "線上專屬",
       "originalPrice": 1289,
       "salePrice": 969,
-      "productKey": "name:汪喵星球寵物骰子牛凍乾零食348g"
+      "productKey": "name:汪喵星球寵物骰子牛凍乾零食348g",
+      "source": "Costco 官網線上專屬",
+      "confidence": "官方確認"
     },
     {
       "id": 47,
@@ -791,7 +883,9 @@
       "offerType": "線上專屬",
       "originalPrice": 1129,
       "salePrice": 899,
-      "productKey": "name:五月花妙用綿柔抽取衛生紙108包"
+      "productKey": "name:五月花妙用綿柔抽取衛生紙108包",
+      "source": "Costco 官網線上專屬",
+      "confidence": "官方確認"
     },
     {
       "id": 48,
@@ -807,7 +901,9 @@
       "offerType": "線上專屬",
       "originalPrice": 1579,
       "salePrice": 1259,
-      "productKey": "name:jamieson複合益生菌120顆"
+      "productKey": "name:jamieson複合益生菌120顆",
+      "source": "Costco 官網線上專屬",
+      "confidence": "官方確認"
     },
     {
       "id": 49,
@@ -823,7 +919,9 @@
       "offerType": "線上專屬",
       "originalPrice": 1429,
       "salePrice": 1139,
-      "productKey": "name:caltrate挺立葡萄糖胺強力錠300錠"
+      "productKey": "name:caltrate挺立葡萄糖胺強力錠300錠",
+      "source": "Costco 官網線上專屬",
+      "confidence": "官方確認"
     },
     {
       "id": 50,
@@ -839,7 +937,9 @@
       "offerType": "線上專屬",
       "originalPrice": 599,
       "salePrice": 479,
-      "productKey": "no:99894"
+      "productKey": "no:99894",
+      "source": "Costco 官網線上專屬",
+      "confidence": "官方確認"
     },
     {
       "id": 51,
@@ -855,7 +955,9 @@
       "offerType": "黑鑽卡專屬",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:網購星期一黑鑽會員單筆滿8800折880"
+      "productKey": "name:網購星期一黑鑽會員單筆滿8800折880",
+      "source": "Costco 官網黑鑽卡頁",
+      "confidence": "官方確認"
     },
     {
       "id": 52,
@@ -871,7 +973,9 @@
       "offerType": "黑色星期五",
       "originalPrice": 95999,
       "salePrice": 72999,
-      "productKey": "name:samsung85吋neoqled顯示器"
+      "productKey": "name:samsung85吋neoqled顯示器",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 53,
@@ -887,7 +991,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": 58499,
-      "productKey": "name:惠而浦17公斤洗衣機16公斤乾衣機組"
+      "productKey": "name:惠而浦17公斤洗衣機16公斤乾衣機組",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 54,
@@ -903,7 +1009,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": 29799,
-      "productKey": "name:lg蒸氣電子衣櫥"
+      "productKey": "name:lg蒸氣電子衣櫥",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 55,
@@ -919,7 +1027,9 @@
       "offerType": "黑色星期五",
       "originalPrice": 16989,
       "salePrice": 11739,
-      "productKey": "name:伊萊克斯集塵無線吸塵器"
+      "productKey": "name:伊萊克斯集塵無線吸塵器",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 56,
@@ -935,7 +1045,9 @@
       "offerType": "黑色星期五",
       "originalPrice": 12399,
       "salePrice": 9799,
-      "productKey": "name:roborock石頭洗地機f25acepro"
+      "productKey": "name:roborock石頭洗地機f25acepro",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 57,
@@ -951,7 +1063,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:lg55吋oled顯示器"
+      "productKey": "name:lg55吋oled顯示器",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 58,
@@ -967,7 +1081,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:philips85吋miniled顯示器"
+      "productKey": "name:philips85吋miniled顯示器",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 59,
@@ -983,7 +1099,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:electrolux60公分獨立式洗碗機"
+      "productKey": "name:electrolux60公分獨立式洗碗機",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 60,
@@ -999,7 +1117,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:philips全自動義式咖啡機ep5548"
+      "productKey": "name:philips全自動義式咖啡機ep5548",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 61,
@@ -1015,7 +1135,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:vitamix全營養調理機e310"
+      "productKey": "name:vitamix全營養調理機e310",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 62,
@@ -1031,7 +1153,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:sony75吋4k顯示器"
+      "productKey": "name:sony75吋4k顯示器",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 63,
@@ -1047,7 +1171,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:asus18吋電競筆電"
+      "productKey": "name:asus18吋電競筆電",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 64,
@@ -1063,7 +1189,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:sonyps5雙手把遊戲同捆組"
+      "productKey": "name:sonyps5雙手把遊戲同捆組",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 65,
@@ -1079,7 +1207,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:apple13吋ipadairwifi512gb"
+      "productKey": "name:apple13吋ipadairwifi512gb",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 66,
@@ -1095,7 +1225,9 @@
       "offerType": "黑色星期五",
       "originalPrice": null,
       "salePrice": null,
-      "productKey": "name:appleairpodspro第3代"
+      "productKey": "name:appleairpodspro第3代",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 67,
@@ -1111,7 +1243,9 @@
       "offerType": "黑色星期五",
       "originalPrice": 1289,
       "salePrice": 969,
-      "productKey": "name:幫寶適安睡褲xlxxl"
+      "productKey": "name:幫寶適安睡褲xlxxl",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 68,
@@ -1127,7 +1261,9 @@
       "offerType": "黑色星期五",
       "originalPrice": 1299,
       "salePrice": 999,
-      "productKey": "name:舒特膚ha玻尿酸精華露"
+      "productKey": "name:舒特膚ha玻尿酸精華露",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 69,
@@ -1143,7 +1279,9 @@
       "offerType": "黑色星期五",
       "originalPrice": 729,
       "salePrice": 569,
-      "productKey": "name:肌研極潤完美多效凝露"
+      "productKey": "name:肌研極潤完美多效凝露",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 70,
@@ -1159,7 +1297,9 @@
       "offerType": "黑色星期五",
       "originalPrice": 849,
       "salePrice": 669,
-      "productKey": "name:skin1004積雪草舒緩面霜"
+      "productKey": "name:skin1004積雪草舒緩面霜",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
     },
     {
       "id": 71,
@@ -1175,7 +1315,63 @@
       "offerType": "黑色星期五",
       "originalPrice": 589,
       "salePrice": 389,
-      "productKey": "name:好自在清新淨味液體衛生棉"
+      "productKey": "name:好自在清新淨味液體衛生棉",
+      "source": "黑五公開整理（商周／風傳媒等）",
+      "confidence": "多來源交叉"
+    },
+    {
+      "id": 72,
+      "periodId": 1,
+      "category": "飲料咖啡",
+      "channel": "store",
+      "discount": 80,
+      "expiresOn": "2026-12-20",
+      "itemNo": "479946",
+      "limitNote": "每卡限購1件",
+      "name": "SWISS MISS即溶可可粉28公克X60入",
+      "note": "實體店價籤補登（Chen 2026-12-13 賣場發現）",
+      "offerType": "三週優惠",
+      "originalPrice": 369,
+      "salePrice": 289,
+      "productKey": "no:479946",
+      "source": "社群賣場價格牌（Chen 賣場發現）",
+      "confidence": "單一來源"
+    },
+    {
+      "id": 73,
+      "periodId": 3,
+      "category": "飲料咖啡",
+      "channel": "store",
+      "discount": 74,
+      "expiresOn": "2026-12-06",
+      "itemNo": "150350",
+      "limitNote": "每卡每項限購1件",
+      "name": "IRIS OHYAMA富士山檸檬風味強氣泡水環保無標籤款500mlx24入",
+      "note": "黑色購物節紀錄；Chen 2026-12-13 賣場仍看到，現場是否仍特價以賣場標價為準",
+      "offerType": "黑色星期五",
+      "originalPrice": 369,
+      "salePrice": 295,
+      "productKey": "no:150350",
+      "source": "Daybuy 黑五賣場目擊整理",
+      "confidence": "單一來源"
+    },
+    {
+      "id": 74,
+      "periodId": 1,
+      "category": "飲料咖啡",
+      "channel": "store",
+      "discount": 74,
+      "expiresOn": "2026-12-13",
+      "itemNo": "150350",
+      "limitNote": "每卡限購1件",
+      "name": "IRIS OHYAMA富士山檸檬風味強氣泡水環保無標籤款500mlx24入",
+      "note": "賣場確認至 2026-12-13 仍特價，結束日未確認，以賣場標價為準",
+      "offerType": "賣場特價",
+      "originalPrice": 369,
+      "salePrice": 295,
+      "productKey": "no:150350",
+      "source": "Chen 賣場確認（2026-12-13 實買）",
+      "confidence": "賣場確認"
     }
   ]
 }
